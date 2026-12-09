@@ -1,0 +1,13 @@
+{% if settings.exibir_parallax == "1" %}
+
+
+<div class="parallaxBanner" style="background-image: url({{ asset(settings.bg_parallax) }});">
+    
+     <div class="txt-Parallax">
+        {% if settings.logo_parallax %}<img src="{{ asset(settings.logo_parallax) }}"/> {% endif %}
+        {% if settings.texto_parallax %}<p>{{settings.texto_parallax}}</p> {% endif %}
+        {% if settings.link_parallax %}<a href="{{settings.link_parallax}}">{% if settings.link_parallax %}{{settings.txtbt_parallax}}{% else %}Clique aqui{% endif %}</a>{% endif %}
+     </div>
+ </div>
+
+ {% endif %}

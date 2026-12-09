@@ -1,0 +1,858 @@
+{% set showZoom = 'zoom-on' in productHelper.gallery %}
+
+{% if ProgressiveDiscounts %}
+    <div class="progressive-discount-banners">
+        {% for discount in ProgressiveDiscounts %}
+            {% if discount.banner %}
+                <img src="{{ discount.banner }}" alt="{{ discount.name }}"/>
+            {% endif %}
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% element 'snippets/breadcrumb' %}
+{% element 'schema' { 'product' : product } %}
+
+<div id="product-wrapper" class="product-wrapper">
+
+    <div class="product-box">
+        
+        {% set discount = product.price_offer > 0 ? (100 - (product.price_offer / product.price) * 100) : false %}
+        
+        <div class="product-gallery{{ showZoom ? ' zoom-true' }}">
+          
+            <div class="product-images swiper-container">
+
+                {% if product.free_shipping == '1' or product.new == '1' or product.featured == '1' or discount %}
+
+                    <div class="tags-product">
+
+                        {% if discount %}
+                            <div class="tag-product">
+                                <span>{{ discount | number_format }}% OFF</span>                        
+                            </div>
+                        {% endif %}
+
+                        {% if product.free_shipping == '1' %}
+                            <div class="tag-product">
+                                <span>Frete Grátis</span>
+                            </div>
+                        {% endif %}
+
+                        {% if product.new == '1' %}
+                            <div class="tag-product">
+                                <span>Lançamento</span>
+                            </div>
+                        {% endif %}
+
+                        {% if product.featured == '1' %}
+                            <div class="tag-product">
+                                <span>Destaque</span>
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+                <div class="swiper-wrapper">
+                    {% for images in product.images %}
+                        <div class="image swiper-slide {% if loop.first -%} active {%- endif %}" data-index="{{ loop.index }}">
+                            <div class="zoom">
+                                <img class="swiper-lazy" data-src="{{ images.full }}" alt="{{ product.name }}">
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            <ul class="product-thumbs swiper-carousel {% if product.images | length > 4 %} show-arrows {% endif %}">
+                <div class="thumbs-list swiper-container hide-dots-desk ">
+                    <div class="swiper-wrapper">
+
+                        {% if product.images | length > 1 %}
+                            {% for images in product.images %}
+                                <li class="swiper-slide {% if loop.first -%} active {%- endif %}" data-index="{{ loop.index }}">
+                                    <div class="thumb">
+                                        <img src="{{ images.medium }}" alt="{{ product.name }}">
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        {% endif %}
+
+                        {% if product.video %}
+                            <li class="swiper-slide">
+                                <div class="product-video" data-url="{{ product.video }}" aria-label="Ver Vídeo">
+                                    <i class="icon icon-youtube"></i>
+                                    <span class="text">Ver Vídeo</span>
+                                </div>
+                            </li>
+                        {% endif %}
+
+                    </div>
+                    <div class="dots"></div>
+                </div>
+                <div class="controls">
+                    <div class="prev">
+                        <i class="icon icon-arrow-left"></i>
+                    </div>
+                    <div class="next">
+                        <i class="icon icon-arrow-right"></i>
+                    </div>
+                </div>
+
+            </ul>
+
+            {% element 'snippets/product-links' { 'product' : product } %}
+
+        </div>
+
+        <div class="{% if settings.produto_alinhamento_conteudo == '1' %} product-left {% endif %} product-form">
+
+            <div class="product-loader loader">
+                <div class="spinner">
+                    <div class="double-bounce-one"></div>
+                    <div class="double-bounce-two"></div>
+                </div>
+                <div class="message">Atualizando informações ...</div>
+            </div>
+
+            {% set firstProgressiveDiscount = ProgressiveDiscounts | first %}
+
+            {% if product.featured or product.free_shipping or product.new or discount or extra_tag or firstProgressiveDiscount %}
+                <div class="product-tags">
+                    {% set replaceTags = {'src=': 'width="119" height="22" alt="Selo" src='} %}
+                    {% if product.featured and Image('featured') %}
+                        <div class="tag featured">
+                            {{ Image('featured') | replace(replaceTags)  }}
+                        </div>
+                    {% endif %}
+
+                    {% if product.free_shipping and Image('free_shipping') %}
+                        <div class="tag free-shipping">
+                            {{ Image('free_shipping') | replace(replaceTags) }}
+                        </div>
+                    {% endif %}
+
+                    {% if product.new and Image('new') %}
+                        <div class="tag new">
+                           {{ Image('new') | replace(replaceTags) }} 
+                        </div>
+                    {% endif %}
+                        
+                    {% if product.additional_button and Image('additional_button') %}
+                        <div class="tag extra">
+                            {{ Image('additional_button') | replace(replaceTags) }}
+                        </div>
+                    {% endif %}
+
+                </div>
+            {% endif %}
+
+            <h1 class="product-name">
+                {{ product.name }}
+            </h1>
+            
+            {% if (product.reference and settings.show_reference) or (settings.show_product_brand and product.brand) %}
+                <div class="product-main-info">
+
+                    {% if product.reference and settings.show_reference %}
+                        <div class="product-sku">
+                            Ref: <span class="product-sku ref" id="product-reference" data-url="/mvc/store/product/variant_reference/?loja={{ store.id }}">{{ product.reference }}</span>
+                        </div>
+                    {% endif %}
+
+                    {% if settings.show_product_brand and product.brand %}
+                        <div class="product-brand">
+                            Marca: {{ product.brand }}
+                        </div>
+                    {% endif %}
+                    {% if product.model %}
+                        <div class="product-brand">
+                            Modelo: {{ product.model }}
+                        </div>
+                    {% endif %}
+                    {% if not product.upon_request and product.available and productHelper.wishlist() %}
+                        <div class="wishlist" title="Adicionar aos favoritos">
+                            {{ productHelper.wishlist() }}
+                        </div>
+                    {% endif %}
+
+                </div>
+            {% endif %}
+
+            {% if settings.show_product_review %}
+                {% element 'snippets/rating' {
+                    'review': product.ranking,
+                    'total' : true
+                } %}
+            {% endif %}
+
+            {% if product.additional_message %}
+                <div class="product-additional-message">
+                    {{ product.additional_message }}
+                </div>
+            {% endif %}
+
+            {% if settings.catalogo_habilitar_botao == '1' %}
+
+                {% set productDetails = productHelper.details() %}                    
+                {% if 'class="dados-campo infoLancamento"' in productDetails %}
+                    <div class="product-info product-release-date">
+                        <span class="bold">Data de lançamento:</span> {{ product.release_date | date('d/m/Y') }}
+                    </div>
+                {% endif %}
+
+                {% if 'class="availability"' in productDetails %}
+                    <div class="product-info product-availability">
+                        <span class="bold">Disponibilidade:</span> {{ product.availability }}
+                    </div>
+                {% endif %}
+
+                {% if product.variants %}
+                    <div class="catalogo-variacoes product-variants">
+
+                        <div class="tray-content">
+                            {{ productHelper.variants() }}
+                        </div>
+
+                    </div>
+                {% endif %}
+
+                {% if settings.catalogo_mostrar_preco == '1' %}
+
+                    {% if settings.catalogo_mostrar_preco_somente_logado == '1' %}
+
+
+                            <div class="autenticacao-comprar-produto tray-hide" data-logged-user="false">
+                                <a href="{{ links.login }}">
+                                    <div class="w-100">
+                                        {% if settings.comprar_somente_cliente_logado_frase|length == 0 %}
+                                            Para realizar a compra, por favor realize o Login
+                                        {% else %}
+                                            {{ settings.comprar_somente_cliente_logado_frase }}
+                                        {% endif %}
+                                    </div>
+                                </a>
+                            </div>
+                        
+                            <div class="product-price product-price-tray tray-hide" data-logged-user="true">
+                                {{ productHelper.pricing() }}
+                            </div>
+
+
+                    {% else %}
+                
+                        <div class="product-price product-price-tray">
+                            {{ productHelper.pricing() }}
+                        </div>
+
+                    {% endif %}
+
+                {% endif %}
+
+
+                {% set catalogo_regra_produto_id_box = false %}
+                {% set catalogo_regra_produto_id = settings.catalogo_produtos_ids|length > 0 ? true : false %}
+                {% set catalogo_produtos_ids = settings.catalogo_produtos_ids|length > 0 ? settings.catalogo_produtos_ids|split(',') : [] %}
+
+                {% for catalogo_produto_id in catalogo_produtos_ids %}
+
+                    {% set catalogo_produto_id = catalogo_produto_id|trim %}
+
+                    {% if catalogo_produto_id == product.id %}
+                        {% set catalogo_regra_produto_id_box = true %}
+                    {% endif %}
+
+                {% endfor %}
+
+                {% if catalogo_regra_produto_id == true %}
+
+                    {% if catalogo_regra_produto_id_box == true %}
+
+                        {% if settings.catalogo_mostrar_botao_orcamento == '1' %}
+
+                            <div class="actions">
+                                <button type="button" class="product-button catalogo-adicionar" cod-ref="{% if settings.valor_enviado_carrinho == 0 %}Cod: {%  else %} Ref: {% endif %}" data-id="{{ product.id }}" data-id="{{ product.id }}" data-ref="{% if settings.valor_enviado_carrinho == 0  %}Cod: {{ product.id }}{% else %} Ref: {{ product.reference }}{% endif %}" data-nome="{{ product.name }}" data-img="{{ product.images[0].full }}">
+                                    {% set catalogo_habilitar_botao_texto = (settings.catalogo_habilitar_botao_texto|length > 0) ? settings.catalogo_habilitar_botao_texto : 'Adicionar a Lista' %}
+                                    {{ catalogo_habilitar_botao_texto }}
+                                </button>
+
+                                {% element 'snippets/product-whatsapp' { 'product': product } %}
+                            </div>
+                        {% else %}
+                            {% element 'snippets/product-whatsapp' { 'product': product } %}
+                        {% endif %}
+
+                    {% endif %}
+
+                {% else %}
+
+                    {% if settings.catalogo_mostrar_botao_orcamento == '1' %}
+
+                        <div class="actions">
+                            <button type="button" class="product-button catalogo-adicionar" data-id="{{ product.id }}" data-id="{{ product.id }}" data-ref="{% if settings.valor_enviado_carrinho == 0  %}Cod: {{ product.id }}{% else %} Ref: {{ product.reference }}{% endif %}" data-nome="{{ product.name }}" data-img="{{ product.images[0].full }}">
+                                {% set catalogo_habilitar_botao_texto = (settings.catalogo_habilitar_botao_texto|length > 0) ? settings.catalogo_habilitar_botao_texto : 'Adicionar a Lista' %}
+                                {{ catalogo_habilitar_botao_texto }}
+                            </button>
+
+                            {% element 'snippets/product-whatsapp' { 'product': product } %}
+                        </div>
+                    {% else %}
+                        {% element 'snippets/product-whatsapp' { 'product': product } %}
+
+                    {% endif %}
+
+                {% endif %}
+
+            {% else %}
+
+                {% if product.available and (product.stock > 0 or settings.without_stock_sale) and not product.upon_request %}
+
+                    {% set form_classes = [] %}
+
+                    {% if product.is_kit %}
+                        {% set form_classes = form_classes | merge(['is-kit']) %}
+                    {% endif %}
+
+                    {% if productHelper.gifts() %}
+                        {% set form_classes = form_classes | merge(['has-gift']) %}
+                    {% endif %}
+
+
+                    {% if settings.catalogo_mostrar_preco_somente_logado == '1' %}
+
+                        <div class="autenticacao-comprar-produto tray-hide" data-logged-user="false">
+                            <a href="{{ links.login }}">
+                                <div class="w-100">
+                                    {% if settings.comprar_somente_cliente_logado_frase|length == 0 %}
+                                        Para realizar a compra, por favor realize o Login
+                                    {% else %}
+                                        {{ settings.comprar_somente_cliente_logado_frase }}
+                                    {% endif %}
+                                </div>
+                            </a>
+                        </div>
+
+                        <form id="form_comprar" class="tray-hide" data-logged-user="true" {% if form_classes | length > 0 %} class="{{ form_classes | join (' ') }}" {% endif %} method="post" data-app="product.buy-form" data-id="{{ product.id }}" data-id="{{ product.id }}" data-ref="{% if settings.valor_enviado_carrinho == 0  %}Cod: {{ product.id }}{% else %} Ref: {{ product.reference }}{% endif %}" action="{{ links.cart_add ~ product.id }}">
+                            
+                            {% set productDetails = productHelper.details() %}                    
+                            {% if 'class="dados-campo infoLancamento"' in productDetails %}
+                                <div class="product-info product-release-date">
+                        <span class="bold">Data de lançamento:</span> {{ product.release_date | date('d/m/Y') }}
+                                </div>
+                            {% endif %}
+
+                            {% if 'class="availability"' in productDetails %}
+                                <div class="product-info product-availability">
+                                    <span class="bold">Disponibilidade:</span> {{ product.availability }}
+                                </div>
+                            {% endif %}
+
+                            {% if product.variants %}
+                                <div class="product-variants">
+
+                                    <div class="tray-content">
+                                        {{ productHelper.variants() }}
+                                    </div>
+
+                                </div>
+                            {% endif %}
+
+                            <div class="product-gifts">
+                                {{ productHelper.gifts() }}
+                            </div>
+
+                            {% if product.is_kit %}
+                                <div class="product-kit">
+
+                                    <div class="tray-content">
+                                        {{ productHelper.kit() }}
+                                    </div>
+                                    <div class="variant-error error-message" style="display: none">
+                                        Por favor, selecione as variações antes de prosseguir.
+                                    </div>
+
+                                </div>
+                            {% endif %}
+
+                            {% if product.additional_information %}
+                                    <div class="product-additional-fields">
+
+                                    {{ product.additional_information }}
+                                    <div class="additional-field-required error-message" style="display: none">
+                                        Por favor, preencha os campos acima.
+                                    </div>
+
+                                </div>
+                            {% endif %}
+
+                            <div class="product-price product-price-tray">
+                                {{ productHelper.pricing() }}
+                            </div>
+
+                            {% if productHelper.banner() %}
+                                {% set batch_promotion = productHelper.banner() %}
+                                <div class="product-batch-promotion {% if 'img' not in batch_promotion %} text-promotion {% endif %}">
+                                    {{ batch_promotion }}
+                                </div>
+                            {% endif %}
+
+                            {% if ProgressiveDiscounts %}
+                                <div class="product-progressive-discount">
+                                    <div class="title">
+                                        Produto com desconto progressivo
+                                        <div class="tooltip">
+                                            <i class="icon icon-help"></i>
+                                            <div class="tooltip-content">
+                                                Somente o maior desconto será aplicado na finalização do pedido.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <ul class="discounts">
+                                        {% for discount in ProgressiveDiscounts %}
+                                            <li class="discount" data-name="{{ discount.name }}">
+                                                {{ discount.description }}
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% endif %}
+
+                            {% if productHelper.bonus() and 'idBonusVariacao' in productHelper.bonus() %}
+                                <div class="product-reward">
+                                    {{ productHelper.bonus() }}
+                                </div>
+                            {% endif %}
+
+                            <div class="actions">
+                                <div class="tray-buy-button">
+
+                                    <!-- {{ productHelper.form() }} -->
+
+                                    <span id="span_erro_carrinho" class="blocoAlerta" style="display:none;">Selecione uma opção para variação do produto</span>
+                                    <span id="product-form-box" data-url-form="/mvc/store/product/variant_form/?loja={{ product.store_id }}" class="passo2" style="display: flex;">
+                                        <div class="quantidade-box">
+                                            <div class="quantidade-box-input">
+                                            <input id="quantidade" name="quant" class="text numeric" value="1" maxlength="5" title="Campo Quantidade" onkeyup="mascara(this,numeros,event);">
+                                            </div>
+                                        </div>
+                                        <div data-app="product.buy-button" id="bt_comprar" class="remove-bg" align="left">
+                                            <button class="botao-commerce botao-comprar" id="button-buy" type="submit" data-tray-tst="button_buy_product">
+                                                <span class="botao-commerce-img">
+
+                                                    {% if settings.produto_icone_botao_comprar == '1' %}
+                                                        <!-- Diamante -->
+                                                        <svg style="margin-bottom: -3px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-gem" viewBox="0 0 16 16">
+                                                            <path d="M3.1.7a.5.5 0 0 1 .4-.2h9a.5.5 0 0 1 .4.2l2.976 3.974c.149.185.156.45.01.644L8.4 15.3a.5.5 0 0 1-.8 0L.1 5.3a.5.5 0 0 1 0-.6l3-4zm11.386 3.785-1.806-2.41-.776 2.413 2.582-.003zm-3.633.004.961-2.989H4.186l.963 2.995 5.704-.006zM5.47 5.495 8 13.366l2.532-7.876-5.062.005zm-1.371-.999-.78-2.422-1.818 2.425 2.598-.003zM1.499 5.5l5.113 6.817-2.192-6.82L1.5 5.5zm7.889 6.817 5.123-6.83-2.928.002-2.195 6.828z"/>
+                                                        </svg> 
+                                                    {% endif %}
+
+                                                    {% if settings.produto_icone_botao_comprar == '2' %}
+                                                        <!-- Carrinho -->
+                                                        <svg style="margin-bottom: -1px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart3" viewBox="0 0 16 16">
+                                                            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                                                        </svg> 
+                                                    {% endif %}
+
+                                                    {% if settings.produto_icone_botao_comprar == '3' %}
+                                                        <!-- Olho -->
+                                                        <svg style="margin-bottom: -3px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+                                                            <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/>
+                                                            <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/>
+                                                        </svg> 
+                                                    {% endif %}
+
+                                                    {% if settings.produto_icone_botao_comprar == '4' %}
+                                                        <!-- Coracao -->
+                                                        <svg style="margin-bottom: -3px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                                                            <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"/>
+                                                        </svg> 
+                                                    {% endif %}
+
+                                                    {% if settings.produto_icone_botao_comprar == '5' %}
+                                                        <!-- Cesta de Compras -->
+                                                        <svg style="margin-bottom: -1px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-basket3" viewBox="0 0 16 16">
+                                                            <path d="M5.757 1.071a.5.5 0 0 1 .172.686L3.383 6h9.234L10.07 1.757a.5.5 0 1 1 .858-.514L13.783 6H15.5a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H.5a.5.5 0 0 1-.5-.5v-1A.5.5 0 0 1 .5 6h1.717L5.07 1.243a.5.5 0 0 1 .686-.172zM3.394 15l-1.48-6h-.97l1.525 6.426a.75.75 0 0 0 .729.574h9.606a.75.75 0 0 0 .73-.574L15.056 9h-.972l-1.479 6h-9.21z"/>
+                                                        </svg> 
+                                                    {% endif %}
+
+                                                    {% if settings.produto_icone_botao_comprar == '6' %}
+                                                        <!-- Bolsa de Compras -->
+                                                        <svg style="margin-bottom: -2px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-bag" viewBox="0 0 16 16">
+                                                            <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z"/>
+                                                        </svg> 
+                                                    {% endif %}
+
+                                                    {% if settings.produto_texto_botao_comprar %}
+                                                        {{ settings.produto_texto_botao_comprar }}
+                                                    {% else %}
+                                                        Comprar
+                                                    {% endif %}
+                                                </span>
+                                            </button>
+                                            <div id="loading_btn" align="left" style="display:none">
+                                                <img src="https://images2.tcdn.com.br/commerce/assets/store/img/loading.gif">Calculando ...
+                                            </div>
+                                        </div>
+                                    </span>
+
+                                    {% element 'snippets/product-whatsapp' { 'product': product } %}
+
+                                </div>
+                                <span class="message">
+                                    * Aqui sua compra é 100% segura, compre com tranquilidade.
+                                </span>
+                            </div>
+
+                        </form>
+
+                        {% if settings.produto_exibir_timer_prodmocao == '1' %}
+                            {% if product.start_promotion != '0000-00-00' and product.end_promotion != '0000-00-00' %}
+                                <div class="produto-timer-promocao tray-hide" data-logged-user="true" data-inicial="{{ product.start_promotion }}" data-final="{{ product.end_promotion }}"></div>
+                            {% endif %}
+                        {% endif %}
+                    
+                        {% if productHelper.shipping() %}
+                            <div class="product-shipping tray-hide" data-logged-user="true">
+
+                                {{ productHelper.shipping() }}
+
+                                <span class="info">
+                                    <i class="icon icon-truck"></i>
+                                    Frete e prazo de entrega
+                                </span>
+
+                                <form class="shipping-form">
+                                    <div class="form-input">
+                                        <label for="zip" class="sr-only">CEP</label>
+                                        <input type="tel" class="input zip-code-mask" id="zip" name="zip" minlength="9" maxlength="9" placeholder="Informe seu cep" required>
+                                    </div>
+                                    <button type="submit" class="submit-shipping">
+                                        Calcular
+                                    </button>
+                                </form>
+
+                                <div class="result"></div>
+
+                            </div>
+                        {% endif %}
+
+                        {% if productHelper.social() %}
+                            <div class="product-social-share tray-hide" data-logged-user="true">
+                                {{ productHelper.social() }}
+                            </div>
+                        {% endif %}
+
+                    {% else %}
+
+
+                        <form id="form_comprar" {% if form_classes | length > 0 %} class="{{ form_classes | join (' ') }}" {% endif %} method="post" data-app="product.buy-form" data-id="{{ product.id }}" data-id="{{ product.id }}" data-ref="{% if settings.valor_enviado_carrinho == 0  %}Cod: {{ product.id }}{% else %} Ref: {{ product.reference }}{% endif %}" action="{{ links.cart_add ~ product.id }}">
+                            
+                            {% set productDetails = productHelper.details() %}                    
+                            {% if 'class="dados-campo infoLancamento"' in productDetails %}
+                                <div class="product-info product-release-date">
+                                    <span class="bold">Data de lançamento:</span> {{ product.release_date | date('d/m/Y') }}
+                                </div>
+                            {% endif %}
+
+                            {% if 'class="availability"' in productDetails %}
+                                <div class="product-info product-availability">
+                                    <span class="bold">Disponibilidade:</span> {{ product.availability }}
+                                </div>
+                            {% endif %}
+
+                            {% if product.variants %}
+                                <div class="product-variants">
+
+                                    <div class="tray-content">
+                                        {{ productHelper.variants() }}
+                                    </div>
+
+                                </div>
+                            {% endif %}
+
+                            <div class="product-gifts">
+                                {{ productHelper.gifts() }}
+                            </div>
+
+                            {% if product.is_kit %}
+                                <div class="product-kit">
+
+                                    <div class="tray-content">
+                                        {{ productHelper.kit() }}
+                                    </div>
+                                    <div class="variant-error error-message" style="display: none">
+                                        Por favor, selecione as variações antes de prosseguir.
+                                    </div>
+
+                                </div>
+                            {% endif %}
+
+                            {% if product.additional_information %}
+                                <div class="product-additional-fields">
+
+                                    {{ product.additional_information }}
+                                    <div class="additional-field-required error-message" style="display: none">
+                                        Por favor, preencha os campos acima.
+                                    </div>
+
+                                </div>
+                            {% endif %}
+
+                            <div class="product-price product-price-tray">
+                                {{ productHelper.pricing() }}
+                            </div>
+
+                            {% if productHelper.banner() %}
+                                {% set batch_promotion = productHelper.banner() %}
+                                <div class="product-batch-promotion {% if 'img' not in batch_promotion %} text-promotion {% endif %}">
+                                    {{ batch_promotion }}
+                                </div>
+                            {% endif %}
+
+                            {% if ProgressiveDiscounts %}
+                                <div class="product-progressive-discount">
+                                    <div class="title">
+                                        Produto com desconto progressivo
+                                        <div class="tooltip">
+                                            <i class="icon icon-help"></i>
+                                            <div class="tooltip-content">
+                                                Somente o maior desconto será aplicado na finalização do pedido.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <ul class="discounts">
+                                        {% for discount in ProgressiveDiscounts %}
+                                            <li class="discount" data-name="{{ discount.name }}">
+                                                {{ discount.description }}
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% endif %}
+
+                            {% if productHelper.bonus() and 'idBonusVariacao' in productHelper.bonus() %}
+                                <div class="product-reward">
+                                    {{ productHelper.bonus() }}
+                                </div>
+                            {% endif %}
+
+                            <div class="actions">
+                                <div class="tray-buy-button">
+
+                                    <!-- {{ productHelper.form() }} -->
+
+                                    <span id="span_erro_carrinho" class="blocoAlerta" style="display:none;">Selecione uma opção para variação do produto</span>
+                                    <span id="product-form-box" data-url-form="/mvc/store/product/variant_form/?loja={{ product.store_id }}" class="passo2" style="display: flex;">
+                                        <div class="quantidade-box">
+                                            <div class="quantidade-box-input">
+                                            <input id="quantidade" name="quant" class="text numeric" value="1" maxlength="5" title="Campo Quantidade" onkeyup="mascara(this,numeros,event);">
+                                            </div>
+                                        </div>
+                                        <div data-app="product.buy-button" id="bt_comprar" class="remove-bg" align="left">
+                                            <button class="botao-commerce botao-comprar" id="button-buy" type="submit" data-tray-tst="button_buy_product">
+                                                <span class="botao-commerce-img">
+
+                                                    {% if settings.produto_icone_botao_comprar == '1' %}
+                                                        <!-- Diamante -->
+                                                        <svg style="margin-bottom: -3px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-gem" viewBox="0 0 16 16">
+                                                            <path d="M3.1.7a.5.5 0 0 1 .4-.2h9a.5.5 0 0 1 .4.2l2.976 3.974c.149.185.156.45.01.644L8.4 15.3a.5.5 0 0 1-.8 0L.1 5.3a.5.5 0 0 1 0-.6l3-4zm11.386 3.785-1.806-2.41-.776 2.413 2.582-.003zm-3.633.004.961-2.989H4.186l.963 2.995 5.704-.006zM5.47 5.495 8 13.366l2.532-7.876-5.062.005zm-1.371-.999-.78-2.422-1.818 2.425 2.598-.003zM1.499 5.5l5.113 6.817-2.192-6.82L1.5 5.5zm7.889 6.817 5.123-6.83-2.928.002-2.195 6.828z"/>
+                                                        </svg> 
+                                                    {% endif %}
+
+                                                    {% if settings.produto_icone_botao_comprar == '2' %}
+                                                        <!-- Carrinho -->
+                                                        <svg style="margin-bottom: -1px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart3" viewBox="0 0 16 16">
+                                                            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                                                        </svg> 
+                                                    {% endif %}
+
+                                                    {% if settings.produto_icone_botao_comprar == '3' %}
+                                                        <!-- Olho -->
+                                                        <svg style="margin-bottom: -3px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+                                                            <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/>
+                                                            <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/>
+                                                        </svg> 
+                                                    {% endif %}
+
+                                                    {% if settings.produto_icone_botao_comprar == '4' %}
+                                                        <!-- Coracao -->
+                                                        <svg style="margin-bottom: -3px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                                                            <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"/>
+                                                        </svg> 
+                                                    {% endif %}
+
+                                                    {% if settings.produto_icone_botao_comprar == '5' %}
+                                                        <!-- Cesta de Compras -->
+                                                        <svg style="margin-bottom: -1px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-basket3" viewBox="0 0 16 16">
+                                                            <path d="M5.757 1.071a.5.5 0 0 1 .172.686L3.383 6h9.234L10.07 1.757a.5.5 0 1 1 .858-.514L13.783 6H15.5a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H.5a.5.5 0 0 1-.5-.5v-1A.5.5 0 0 1 .5 6h1.717L5.07 1.243a.5.5 0 0 1 .686-.172zM3.394 15l-1.48-6h-.97l1.525 6.426a.75.75 0 0 0 .729.574h9.606a.75.75 0 0 0 .73-.574L15.056 9h-.972l-1.479 6h-9.21z"/>
+                                                        </svg> 
+                                                    {% endif %}
+
+                                                    {% if settings.produto_icone_botao_comprar == '6' %}
+                                                        <!-- Bolsa de Compras -->
+                                                        <svg style="margin-bottom: -2px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-bag" viewBox="0 0 16 16">
+                                                            <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z"/>
+                                                        </svg> 
+                                                    {% endif %}
+
+                                                    {% if settings.produto_texto_botao_comprar %}
+                                                        {{ settings.produto_texto_botao_comprar }}
+                                                    {% else %}
+                                                        Comprar
+                                                    {% endif %}
+                                                </span>
+                                            </button>
+                                            <div id="loading_btn" align="left" style="display:none">
+                                                <img src="https://images2.tcdn.com.br/commerce/assets/store/img/loading.gif">Calculando ...
+                                            </div>
+                                        </div>
+                                    </span>
+
+                                    {% element 'snippets/product-whatsapp' { 'product': product } %}
+
+                                </div>
+                                <span class="message">
+                                    * Aqui sua compra é 100% segura, compre com tranquilidade.
+                                </span>
+                            </div>
+
+                        </form>
+
+                        {% if settings.produto_exibir_timer_prodmocao == '1' %}
+                            {% if product.start_promotion != '0000-00-00' and product.end_promotion != '0000-00-00' %}
+                                <div class="produto-timer-promocao" data-inicial="{{ product.start_promotion }}" data-final="{{ product.end_promotion }}"></div>
+                            {% endif %}
+                        {% endif %}
+                    
+                        {% if productHelper.shipping() %}
+                            <div class="product-shipping">
+
+                                {{ productHelper.shipping() }}
+
+                                <span class="info">
+                                    <i class="icon icon-truck"></i>
+                                    Frete e prazo de entrega
+                                </span>
+
+                                <form class="shipping-form">
+                                    <div class="form-input">
+                                        <label for="zip" class="sr-only">CEP</label>
+                                        <input type="tel" class="input zip-code-mask" id="zip" name="zip" minlength="9" maxlength="9" placeholder="Informe seu cep" required>
+                                    </div>
+                                    <button type="submit" class="submit-shipping">
+                                        Calcular
+                                    </button>
+                                </form>
+
+                                <div class="result"></div>
+
+                            </div>
+                        {% endif %}
+
+                        {% if productHelper.social() %}
+                            <div class="product-social-share">
+                                {{ productHelper.social() }}
+                            </div>
+                        {% endif %}
+
+                    {% endif %}
+                {% else %}
+
+                    {# This helper verify if product is available or not and generate the correct html #}
+                    <div class="product-not-sale">
+                        {{ productHelper.pricing() }}
+                        {% element 'snippets/product-whatsapp' { 'product': product } %}
+                    </div>
+
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    {% if settings.catalogo_habilitar_botao != '1' %}
+        {% if productHelper.bundle() %}
+            <div class="section-buy-together compre-junto">
+                <div class="product-cross-sell">
+                    {{ productHelper.bundle() }}
+                </div>
+            </div>
+        {% endif %}
+    {% endif %}
+
+    <div class="product-tabs">
+        {% element 'snippets/product-tabs' { 'product' : product } %}
+    </div>
+
+</div>
+
+{% if product.related_products and settings.enable_related_products %}
+    <div class="section-product-related">
+        <div class="container">
+
+            <div class="section-header">
+                <h2 class="title-section">
+                    Produtos relacionados
+                </h2>
+            </div>
+            <div class="swiper-container hide-dots-desk">
+                <div class="list-product swiper-wrapper">
+
+                    {% for item in product.related_products %}
+                        <div class="item swiper-slide">
+                            {% element 'snippets/product' {
+                                'product' : item,
+                                'slide'   : true
+                            } %}
+                        </div>
+                    {% endfor %}
+
+                </div>
+                <div class="prev">
+                    <i class="icon icon-arrow-left"></i>
+                </div>
+                <div class="next">
+                    <i class="icon icon-arrow-right"></i>
+                </div>
+                <div class="dots"></div>
+            </div>
+
+        </div>
+    </div>
+{% endif %}
+
+{% if settings.history_position %}
+    <div class="products-history {% if settings.catalogo_habilitar_botao == '1' %} produto-catalogo {% endif %}">
+        <div class="container">
+
+            <div class="section-header">
+                <h2 class="title-section">
+                    Produtos Visualizados
+                </h2>
+            </div>
+
+            <div class="products-history-wrapper">
+
+                <div class="history-loader loader">
+                    <div class="spinner">
+                        <div class="double-bounce-one"></div>
+                        <div class="double-bounce-two"></div>
+                    </div>
+                    Carregando ...
+                </div>
+
+                {% element 'snippets/history' {
+                    'store.id'      : store.id,
+                    'pages.current' : pages.current,
+                    'category.id'   : category.id
+                } %}
+
+            </div>
+
+        </div>
+    </div>
+{% endif %}

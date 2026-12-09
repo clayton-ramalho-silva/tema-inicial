@@ -1,0 +1,15 @@
+{% if settings.barra_oferta_ativo == '1' %}
+    {% if not utils.is_mobile and settings.barra_oferta_texto|length > 0 %}
+        <div class="container">
+            <div class="barra-oferta barra-oferta-cabecalho center">
+                {{ settings.barra_oferta_texto }}
+            </div>
+        </div>
+    {% elseif settings.barra_oferta_texto_mobile|length > 0 %}
+        <div class="container">
+            <div class="barra-oferta barra-oferta-cabecalho center">
+                {{ settings.barra_oferta_texto_mobile }}
+            </div>
+        </div>
+    {% endif %}
+{% endif %}

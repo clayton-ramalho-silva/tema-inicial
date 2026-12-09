@@ -1,0 +1,82 @@
+
+{% if type %}
+
+    {% set quantity = quantity | default(8) %}
+
+    {% if type == 'top_seller' %}
+
+        {% set products = Products({
+            'filter': ['available'],
+            'order' : { 'quantity_sold': 'desc' },
+            'limit' : quantity
+        }) %}
+
+    {% else %}
+        {% if rand %}
+
+            {% set products = Products({
+                'filter': [type, 'available'],
+                'limit' : quantity,
+                'order' : 'rand'
+            }) %}
+
+        {% else %}
+
+            {% set products = Products({
+                'filter': [type, 'available'],
+                'limit' : quantity
+            }) %}
+
+        {% endif %}
+    {% endif %}
+
+    {% if settings.listagem_produtos_display_desktop and not utils.is_mobile or settings.listagem_produtos_display_mobile and utils.is_mobile %} 
+        {% set carousel_home = true %}
+    {% endif %}
+
+    {% if products | length > 0 %}
+        <div class="section-showcase mb-0 {% if carousel_home %} pb-0 {% endif %}">
+            <div class="container">
+
+                <div class="section-header">
+                    <h2 class="title-section">
+                        {% element 'snippets/title-showcase' { title: title, 'type': type } %}
+                    </h2>
+                </div>
+
+                {% if settings.listagem_produtos_display_desktop and not utils.is_mobile or settings.listagem_produtos_display_mobile and utils.is_mobile %} 
+                    
+                    <div class="list-product flexslider showcase-slide carousel mb-28 {% if carousel_home %} pb-0 {% endif %}">
+                        <ul class="slides list-product">
+                            {% for item in products %}
+                                <li class="item item-flexslider">
+                                    {% element 'snippets/product' {
+                                        product : item,
+                                        slide   : false
+                                    } %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        
+                    </div>
+
+                {% else %}
+                    <div class="list-product flex f-wrap">
+                        {% for item in products %}
+                            
+                            <div class="item">
+                            
+                                {% element 'snippets/product' {
+                                    product : item,
+                                    slide   : false
+                                } %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    {% endif %}
+
+{% endif %}

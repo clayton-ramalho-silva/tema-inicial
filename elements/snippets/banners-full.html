@@ -1,0 +1,263 @@
+{% set slideConfigs = {
+    'stopOnHover' : (settings.banner_home_stop_hover ? true : false),
+    'timer'       : 10000,
+    'isMobile'    : utils.is_mobile,
+    'navigation': true
+} %}
+
+{% if not utils.is_mobile %}
+
+    <div class="banner-home swiper" data-settings="{{ slideConfigs | json_encode() | escape }}">
+
+        <div class="swiper-container">
+            <div class="swiper-wrapper">
+                
+                
+                <!--banner logitech-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/logitech">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/desktop/banner1.jpg" class="swiper-lazy" alt="Full Banner 1">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner logitech-->   
+                
+                <!--banner Hikvision-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/Hikvision">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/desktop/hik.jpg" class="swiper-lazy" alt="Hikvision">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner Hikvision-->   
+                
+                <!--banner Grandstream-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/Grandstream">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/desktop/banner3.jpg" class="swiper-lazy" alt="Grandstream">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner Grandstream-->   
+                
+                <!--banner yealink-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/yealink">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/desktop/banner4.jpg" class="swiper-lazy" alt="Yealink">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner yealink-->   
+                
+                <!--banner Yeastar-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/yeastar">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/desktop/banner5.jpg" class="swiper-lazy" alt="Yeastar">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner Yeastar-->   
+                
+                <!--banner zoom-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/zoom">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/desktop/banner6.jpg" class="swiper-lazy" alt="Zoom">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner zoom-->   
+                
+                <!--banner extreme-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/extreme-networks">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/desktop/banner7.jpg" class="swiper-lazy" alt="Extreme">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner extreme-->   
+                
+                <!--banner hp poly-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/poly">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/desktop/banner8.jpg" class="swiper-lazy" alt="HP Poly">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner ho poly-->   
+                    
+                    
+                
+                
+            </div>
+
+            <!-- If we need navigation buttons -->
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+
+            <div class="dots">
+                {% if settings.full_banner_desktop_1 %}
+                    <div class="dot dot-active"></div>
+                {% endif %}
+                {% if settings.full_banner_desktop_2 %}
+                    <div class="dot"></div>
+                {% endif %}
+                {% if settings.full_banner_desktop_3 %}
+                    <div class="dot"></div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+{% endif %}
+
+{% if utils.is_mobile %}
+
+    <div class="banner-home" data-settings="{{ slideConfigs | json_encode() | escape }}">
+
+        <div class="swiper-container">
+            <div class="swiper-wrapper">
+                
+                
+                <!--banner logitech-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/logitech">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/mobile/banner1.jpg" class="swiper-lazy" alt="Full Banner 1">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner logitech-->   
+                
+                <!--banner Hikvision-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/Hikvision">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/mobile/hikmob.jpg" class="swiper-lazy" alt="Hikvision">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner Hikvision-->   
+                
+                <!--banner Grandstream-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/Grandstream">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/mobile/banner3.jpg" class="swiper-lazy" alt="Grandstream">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner Grandstream-->   
+                
+                <!--banner yealink-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/yealink">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/mobile/banner4.jpg" class="swiper-lazy" alt="Yealink">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner yealink-->   
+                
+                <!--banner Yeastar-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/yeastar">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/mobile/banner5.jpg" class="swiper-lazy" alt="Yeastar">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner Yeastar-->   
+                
+                <!--banner zoom-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/zoom">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/mobile/banner6.jpg" class="swiper-lazy" alt="Zoom">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner zoom-->   
+                
+                <!--banner extreme-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/extreme-networks">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/mobile/banner7.jpg" class="swiper-lazy" alt="Extreme">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner extreme-->   
+                
+                <!--banner hp poly-->
+                    <div class="swiper-slide item">
+                       
+                            <a href="https://www.faroldatecnologia.com.br/poly">
+                        
+                            <img src="https://images.tcdn.com.br/files/1360039/themes/85/banners/mobile/banner8.jpg" class="swiper-lazy" alt="HP Poly">
+                        
+                            </a>
+                        
+                    </div>
+                <!--banner ho poly-->   
+                
+                
+                
+                
+                
+                
+            </div>
+            <div class="dots">
+                {% if settings.full_banner_mobile_1 %}
+                    <div class="dot dot-active"></div>
+                {% endif %}
+                {% if settings.full_banner_mobile_2 %}
+                    <div class="dot"></div>
+                {% endif %}
+                {% if settings.full_banner_mobile_3 %}
+                    <div class="dot"></div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+{% endif %}

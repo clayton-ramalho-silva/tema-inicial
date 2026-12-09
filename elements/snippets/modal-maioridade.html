@@ -1,0 +1,25 @@
+{% if settings.exibir_maioridade_popup == '1' %}
+
+    <div class="modal-theme modal-maioridade">
+        <div class="modal-shadow-m"></div>
+        <div class="modal-wrapper">
+            <div class="modal-info-m">
+                <div class="maioridade">
+                    <div class="maioridade-title">{{ settings.maioridade_popup_titulo }}</div>
+                    <div class="banner-personalizado-item-divider"></div>
+                    <div class="maioridade-actions">
+                        <div class="maioridade-frase">{{ settings.maioridade_frase }}</div>
+                        <div class="btn-actions">
+                            <button class="btn-aceitar">{{ settings.maioridade_btn_aceitar }}</button>
+                            <button class="btn-recusar">{{ settings.maioridade_btn_recusar }}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+{% endif %}
+
+
+

@@ -1,0 +1,97 @@
+ {% set link_classes = {
+    'description'     : 'description-link-tab',
+    'included_items'  : 'included-items-link-tab',
+    'warranty'        : 'warranty-link-tab',
+    'payment_methods' : 'payment-link-tab',
+    'comments'        : 'comments-link-tab'
+} %}
+
+{% set tabs_classes = {
+    'description'     : 'description-ab',
+    'included_items'  : 'included-items-tab',
+    'warranty'        : 'warranty-tab',
+    'payment_methods' : 'payment-tab',
+    'comments'        : 'comments-tab'
+} %}
+
+{% set tabs = [] %}
+
+{% for key, tab in productTabs %}
+    {% if key == 'custom' or key == 'downloads' or 'AdditionalTab' in key %}
+
+        {% set tabs = tabs | merge({ (key) : tab }) %}
+
+    {% elseif key == 'payment_methods' %}
+        {% if product.available and (product.stock > 0 or settings.without_stock_sale) and not product.upon_request %}
+
+            {% set currentTab = {
+                'id'           : tab.id,
+                'container_id' : tab.container_id,
+                'description'  : tab.description,
+                'link_class'   : link_classes[key] ? link_classes[key] : 'custom-link-tab',
+                'tab_class'    : tabs_classes[key] ? tabs_classes[key] : 'custom-tab',
+                'active_class' : loop.first ? 'active' : ''
+            } %}
+
+            {% if tab.url %}
+                {% set currentTab = currentTab | merge({ 'url' : tab.url }) %}
+            {% endif %}
+
+            {% set tabs = tabs | merge({ (key) : currentTab }) %}
+
+        {% endif %}
+    {% else %}
+
+        {% set currentTab = {
+            'id'           : tab.id,
+            'container_id' : tab.container_id,
+            'description'  : tab.description,
+            'link_class'   : link_classes[key] ? link_classes[key] : 'custom-link-tab',
+            'tab_class'    : tabs_classes[key] ? tabs_classes[key] : 'custom-tab',
+            'active_class' : loop.first ? 'active' : ''
+        } %}
+
+        {% if tab.url %}
+            {% set currentTab = currentTab | merge({ 'url' : tab.url }) %}
+        {% endif %}
+
+        {% set tabs = tabs | merge({ (key) : currentTab }) %}
+
+    {% endif %}
+{% endfor %}
+
+
+
+
+
+
+
+
+
+
+    {% for key, tab in tabs %}
+
+        
+       
+
+        {# Tab content #}
+        {% set tab_id = tab.container_id | replace({ '#' : '' }) %}
+
+        {% if key != 'custom' and 'AdditionalTab' not in key %}
+
+            {% set rte_class = (key == 'description' or key == 'warranty' or key == 'included_items' or key == 'datasheet') ? 'rte' : '' %}
+
+                {% if key == 'description' %}
+
+                    {{ product.description ? product.description : product.description_small }}
+    
+               
+
+                {% endif %}
+
+
+        
+        {% endif %}
+        
+
+    {% endfor %}

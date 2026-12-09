@@ -1,0 +1,39 @@
+{% if total is not defined %}
+    {% set total = false %}
+{% endif %}
+
+<div class="product-rating flex">
+    {% if settings.show_product_review %}
+
+        {% if total %}
+            <a href="#comments" class="total">
+                {% for rating in 1..5 %}
+                    {% if review.rating >= rating %}
+                        <div class="icon active"></div>
+                    {% else %}
+                        <div class="icon"></div>
+                    {% endif %}
+                {% endfor %}
+
+                {% if review.count == 0 %}
+                    Opine agora
+                {% else %}
+                    {% if review.count == 1 %}
+                        {{ review.count }} Opinião
+                    {% else %}
+                        {{ review.count }} Opiniões
+                    {% endif %}
+                {% endif %}
+            </a>
+        {% else %}
+            {% for rating in 1..5 %}
+                {% if review.rating >= rating %}
+                    <div class="icon active"></div>
+                {% else %}
+                    <div class="icon"></div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+    {% endif %}
+</div>

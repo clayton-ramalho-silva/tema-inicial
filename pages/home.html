@@ -1,0 +1,192 @@
+
+{% element 'snippets/bannerfullnovo' %}
+
+{% element 'snippets/banners-vitrine' { vitrine_id: '3' } %}
+
+{% element 'snippets/banner-tarja' %}
+
+
+
+
+{# 1 showcase #}
+{% if settings.showcase_type_1 != 'inativo' %}
+    {% element 'showcase' {
+        'title'    : settings.showcase_titulo_1, 
+        'rand'     : settings.showcase_rand_products,
+        'type'     : settings.showcase_type_1,
+        'quantity' : settings.showcase_quantity_1
+    } %}
+{% endif %}
+
+
+
+
+
+
+
+{% if settings.exibir_categorias == '1' %}
+
+    <div class="section section-categorias {{ settings.categorias_centro == '1' ? 'c-categorias' : '' }}">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="title-section">
+                    Nossas Categorias
+                </h2>
+            </div>
+        </div>
+        <div class="container categorias-content">
+            {% element 'snippets/categorias' %}
+        </div>
+    </div>
+
+{% endif %}
+
+
+
+
+
+
+{% if settings.exibir_marcas == '1' %}
+
+    <div class="section section-marcas  {{ settings.marcas_centro == '1' ? 'c-marcas' : '' }}">
+        <div class="container" style="display:none">
+            <div class="section-header">
+                <h2 class="title-section">
+                    Nossas Marcas
+                </h2>
+            </div>
+        </div>
+        <div class="container marcas-content">
+            {% element 'snippets/marcas' %}
+        </div>
+    </div>
+
+{% endif %}
+
+
+
+
+
+
+
+{% element 'snippets/banner-parallax' %}
+
+
+
+
+
+
+{# 2 showcase #}
+{% if settings.showcase_type_2 != 'inativo' %}
+    {% element 'showcase' {
+        'title'    : settings.showcase_titulo_2, 
+        'rand'     : settings.showcase_rand_products,
+        'type'     : settings.showcase_type_2,
+        'quantity' : settings.showcase_quantity_2
+    } %}
+{% endif %}
+
+
+
+
+{% element 'snippets/banners-vitrine' { vitrine_id: '2' } %}
+
+
+
+
+{# 3 showcase #}
+{% if settings.showcase_type_3 != 'inativo' %}
+    {% element 'showcase' {
+        'title'    : settings.showcase_titulo_3, 
+        'rand'     : settings.showcase_rand_products,
+        'type'     : settings.showcase_type_3,
+        'quantity' : settings.showcase_quantity_3
+    } %}
+{% endif %}
+
+
+
+
+
+
+
+
+
+
+
+{% element 'snippets/banners-vitrine' { vitrine_id: '1' } %} 
+
+{# element 'snippets/banner-line' { 'banner_id': 'extra4' } #}
+{# element 'snippets/banner-line' { 'banner_id': 'extra5', 'mobile': true } #}
+
+
+
+{% if settings.news_active %}
+    {% element 'snippets/newsletter' %}
+{% endif %}
+
+
+
+{% if settings.habilitar_comentarios == '1' %}
+
+    <div class="section section-comentarios">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="title-section">
+                    {{ settings.comentario_titulo }}
+                </h2>
+                {% if settings.comentario_descricao|length > 0 %}
+                    <p>
+                        {{ settings.comentario_descricao }}
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+        {% element 'snippets/comentarios' %}
+    </div>
+
+{% endif %}
+
+
+
+{% if settings.noticias_ativo == '1' %}
+    <div class="section section-news {{ settings.img_news ? '' : 'not-img' }}">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="title-section">
+                    Notícias
+                </h2>
+            </div>
+        </div>
+        <div class="container news-content">
+            <div class="swiper-wrapper"></div>
+            <div class="dots"></div>
+        </div>
+    </div>
+{% endif %}
+
+
+
+{% for pages in pages.custom %}
+    {% if pages.info == "depoimentos_de_clientes" and settings.show_reviews %}
+        <div class="section section-avaliacoes slide-has-dots">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="title-section">
+                        Depoimentos
+                    </h2>
+                </div>
+                {% element 'CustomerReview.reviews' %}
+            </div>
+        </div>
+    {% endif %}
+{% endfor %}
+
+
+
+{% if settings.exibir_video_pagina_inicial == '1' %}
+    {% element 'snippets/video-pagina-inicial' %}
+{% endif %}
+
+
+

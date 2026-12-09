@@ -1,0 +1,44 @@
+<div id="modal-newsletter">
+    <modal v-if="showModal" @close="showModal = false">
+        <div slot="body">
+
+            <div class="box-newsletter-popup">
+
+                <div class="box-newsletter-popup-item">
+
+                    <div class="box-newsletter-popup-item-form">
+
+                        {% if settings.newsletter_popup_titulo|length > 0 %}
+                            <h3>{{ settings.newsletter_popup_titulo }}</h3>
+                        {% else %}
+                            <h3>Newsletter</h3>
+                        {% endif %}
+
+                        {% if settings.newsletter_popup_descricao|length > 0 %}
+                            <p>{{ settings.newsletter_popup_descricao }}</p>
+                        {% else %}
+                            <p>
+                                Cadastre-se aqui e receba as melhores ofertas em seu e-mail.
+                            </p>
+                        {% endif %}
+
+                        <form action="{{ links.newsletter }}" method="post">
+                            <input type="hidden" name="loja" value="{{ store.id }}">
+                            <input name="name" type="text" placeholder="Digite seu nome">
+                            <input name="email" type="text" placeholder="Digite seu e-mail">
+                            {% if settings.newsletter_popup_texto_botao|length > 0 %}
+                                <button>{{ settings.newsletter_popup_texto_botao }}</button>
+                            {% else %}
+                                <button>Cadastrar Agora!</button>
+                            {% endif %}
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </modal>
+</div>

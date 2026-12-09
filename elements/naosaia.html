@@ -1,0 +1,125 @@
+ <!-- variaveis -->
+ {% set background = settings.fundo_naosaia %}
+ {% set titulo = settings.titulo_modal_naosaia %}
+ {% set desc = settings.descricao_modal_naosaia %}
+
+ 
+
+
+<div class="modalNSaia off">
+
+
+    <div class="modalAviso">
+
+        <div class="fechar">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g clip-path="url(#clip0_429_11083)"> <path d="M7 7.00006L17 17.0001M7 17.0001L17 7.00006" stroke="#292929" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path> </g> <defs> <clipPath id="clip0_429_11083"> <rect width="24" height="24" fill="white"></rect> </clipPath> </defs> </g></svg>
+        </div>
+
+        {% if titulo | length > 0 %}
+            <h3>{{titulo}}</h3>
+        {% endif %}
+
+        {% if desc | length > 0 %}
+            <p>{{desc}}</p>
+        {% endif %}
+
+
+
+        {% if settings.link_naosaia_habilitar == '1' %}
+
+            {% set textoBT = settings.titulo_link_naosaia %}
+            {% set linkBT = settings.link_naosaia %}
+
+            <a href="{{linkBT}}">{{textoBT}}</a>
+        {% endif %}
+
+    </div>
+
+
+
+</div>
+
+
+
+
+
+<style>
+.modalNSaia{
+    position:fixed;
+    z-index:99999999999;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:rgba(0,0,0,.7);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    
+}
+
+.modalNSaia.off{
+    visibilite:hidden;
+    opacity:0;
+    left:-100%;
+    
+}
+
+.modalNSaia .modalAviso{
+    position:relative;
+    width:80%;
+    max-width:800px;
+    padding:35px 22% 35px 35px;
+    border-radius:15px;
+    background-size:contain;
+    background: url( {{ asset(background) }}) center right no-repeat #fff;
+}
+
+.modalNSaia .modalAviso h3{
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.modalNSaia .modalAviso p{
+    margin-bottom: 15px;
+}
+
+.modalNSaia .modalAviso a{
+    background:#000;
+    color:#fff;
+    font-weight:bold;
+    font-size:20px;
+    padding:10px 20px;
+    float: left;
+    border-radius: 50px;
+    margin-top: 10px;
+    transition: ease-out 0.4s;
+}
+
+.modalNSaia .modalAviso a:hover{
+    background: #3f3f3f;
+}
+
+.modalNSaia .modalAviso .fechar{
+    position: absolute;
+    top:20px;
+    right:20px;
+    width:30px;
+    height:30px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items: center;
+    color:#000;
+    cursor:pointer;
+    border-radius:50px;
+    background:rgba(255,255,255,0.8);
+}
+
+</style>
+
+
+
+

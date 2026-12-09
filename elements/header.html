@@ -1,0 +1,415 @@
+{% if settings.modal_naosaia_habilitar == '1' %}
+<div class="acionaModal"></div>
+
+<style>
+    .acionaModal {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 2px;
+        z-index: 999999999;
+        width: 100%;
+    }
+</style>
+{% endif %}
+
+
+
+<header class="header">
+
+    {% if settings.barra_oferta_ativo == '1' %}
+
+    <div class="barraTop">
+        <span>
+            <b>{{settings.barra_oferta_pretexto}}</b>
+            {{settings.barra_oferta_texto}} 
+            <a href="{{settings.barra_oferta_link_botao}}">{{settings.barra_oferta_texto_botao}}</a>
+        </span>
+    </div>
+
+    {% endif %}
+
+
+
+    <div class="bg">
+
+        <div class="line flex align-center justify-between">
+
+            <div class="header-menu" data-toggle="overlay-shadow" data-target="#menu-mobile">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+
+            {% set logoStore = Image('logo_loja') %}
+            <a class="logo" href="{{ store.url }}" title="{{ store.name }}">
+
+                {% if logoStore %}
+                {{ logoStore | replace({'src=': 'width="222" height="36" src='}) }}
+                {% else %}
+
+                {% if settings.logo %}
+                <img src="{{ asset(settings.logo) }}" alt="{{ store.name }}" title="">
+                {% endif %}
+
+                {% endif %}
+
+                {% if 'home' in pages.current %}
+                <h1 class="title-store">{{ store.name }}</h1>
+                {% else %}
+                <div class="title-store">{{ store.name }}</div>
+                {% endif %}
+
+            </a>
+
+
+
+
+
+
+
+            {% element 'snippets/menu' %}
+
+
+
+
+
+
+
+            <div class="asideRight">
+
+            <div class="searchTop">
+
+                    <i class="icon icon-search v-align-middle"></i>
+
+                    <div class="buscaFull">
+                        <div class="closeModal">×</div>
+                        {% element 'snippets/header-search' %}
+                    </div>
+
+                </div>
+
+                <div class="itens-menu flex">
+
+                    <div class="item-menu locais flex">
+
+                        {% if settings.cabecalho_local_1_nome|length > 0 or settings.cabecalho_local_2_nome|length > 0
+                        or settings.cabecalho_local_3_nome|length > 0 %}
+
+                        <a href="{{ links.central }}">
+                            <div class="item-menu-desc">
+                                {% set cabecalho_local_titulo = (settings.cabecalho_local_titulo|length > 0) ?
+                                settings.cabecalho_local_titulo : 'Nossas Lojas' %}
+                                <!-- <strong>{{ cabecalho_local_titulo }}</strong> -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor"
+                                    class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
+                                </svg>
+                            </div>
+                        </a>
+
+                        <div class="item-menu-dropdown locais-dropdown">
+
+                            {% if settings.cabecalho_local_1_nome|length > 0 %}
+                            <p>
+                                <strong>{{ settings.cabecalho_local_1_nome }}</strong>
+                                {% if settings.cabecalho_local_1_endereco|length > 0 %}
+                            <div class="drop-down-text">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor"
+                                    class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
+                                </svg>{{ settings.cabecalho_local_1_endereco }}
+                            </div>
+                            {% endif %}
+                            </p>
+                            {% endif %}
+
+                            {% if settings.cabecalho_local_2_nome|length > 0 %}
+                            <div class="linha"></div>
+                            <p>
+                                <strong>{{ settings.cabecalho_local_2_nome }}</strong>
+                                {% if settings.cabecalho_local_2_endereco|length > 0 %}
+                            <div class="drop-down-text">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor"
+                                    class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
+                                </svg> {{ settings.cabecalho_local_2_endereco }}
+                            </div>
+                            {% endif %}
+                            </p>
+                            {% endif %}
+
+                            {% if settings.cabecalho_local_3_nome|length > 0 %}
+                            <div class="linha"></div>
+                            <p>
+                                <strong>{{ settings.cabecalho_local_3_nome }}</strong>
+                                {% if settings.cabecalho_local_3_endereco|length > 0 %}
+                            <div class="drop-down-text">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor"
+                                    class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
+                                </svg> {{ settings.cabecalho_local_3_endereco }}
+                            </div>
+                            {% endif %}
+                            </p>
+                            {% endif %}
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+
+
+
+                    {% if settings.exibir_cabecalho_opcao_contato == '1' %}
+                    <div class="item-menu contact flex">
+
+                        <a href="{{ links.contact }}">
+
+                            <div class="item-menu-desc">
+                                <i class="icon icon-phone v-align-middle"></i>
+                            </div>
+                        </a>
+
+                        <div class="item-menu-dropdown contact-dropdown">
+
+                            {% if settings.cabecalho_contato_telefone|length > 0 %}
+                            {% set contato_numero_1 = settings.cabecalho_contato_telefone|replace({'(': '', ')' : '',
+                            '-' : '', ' ': ''}) %}
+                            <p class="cabecalho-contato-itens">
+                                <strong>Telefone </strong>: <a href="tel:{{contato_numero_1}}"> {{
+                                    settings.cabecalho_contato_telefone }}</a>
+                            </p>
+                            {% endif %}
+
+                            {% if settings.cabecalho_contato_whatsapp_1|length > 0 or
+                            settings.cabecalho_contato_whatsapp_2|length > 0 %}
+                            <div class="linha"></div>
+
+                            {% if settings.cabecalho_contato_whatsapp_1|length > 0 %}
+                            {% set whatsapp_numero_1 = settings.cabecalho_contato_whatsapp_1|replace({'(': '', ')' : '',
+                            '-' : '', ' ': ''}) %}
+                            <p class="cabecalho-contato-itens">
+                                <strong>WhatsApp</strong>: <a
+                                    href="https://api.whatsapp.com/send?phone=55{{whatsapp_numero_1}}" rel="noreferrer"
+                                    target="_blank">{{ settings.cabecalho_contato_whatsapp_1 }}</a>
+                            </p>
+                            {% endif %}
+
+                            {% if settings.cabecalho_contato_whatsapp_2|length > 0 %}
+                            {% set whatsapp_numero_2 = settings.cabecalho_contato_whatsapp_2|replace({'(': '', ')' : '',
+                            '-' : '', ' ': ''}) %}
+                            <p class="cabecalho-contato-itens">
+                                <strong>WhatsApp</strong>: <a
+                                    href="https://api.whatsapp.com/send?phone=55{{whatsapp_numero_2}}" rel="noreferrer"
+                                    target="_blank">{{ settings.cabecalho_contato_whatsapp_2 }}</a>
+                            </p>
+                            {% endif %}
+                            {% endif %}
+
+                            {% if settings.cabecalho_contato_email|length > 0 %}
+                            <div class="linha"></div>
+                            <p class="cabecalho-contato-itens">
+                                <strong>E-mail</strong>: <a href="mailto:{{ settings.cabecalho_contato_email }}">{{
+                                    settings.cabecalho_contato_email }}</a>
+                            </p>
+                            {% endif %}
+
+                            {% if settings.cabecalho_contato_horario_atendimento|length > 0 %}
+                            <div class="linha"></div>
+                            <p>
+                                <strong>Horário de Atendimento</strong> <br />
+                                {{ settings.cabecalho_contato_horario_atendimento }}
+                            </p>
+                            {% endif %}
+
+                            <div class="linha"></div>
+
+                            <p>
+                                <a href="{{ links.contact }}">
+                                    <strong>Fale Conosco</strong>
+                                </a>
+                            </p>
+
+                        </div>
+
+                    </div>
+                    {% endif %}
+
+
+
+                </div>
+
+
+                <div class="item-menu login-user flex">
+
+                    {% if customer.logged == 1 %}
+
+                    <a href="{{ links.central }}">
+                        <div class="item-menu-desc">
+                            <i class="account-icon icon icon-login"></i>
+
+                        </div>
+                    </a>
+
+                    {% else %}
+
+                    <a href="{{ links.login }}">
+                        <div class="item-menu-desc">
+                            <i class="account-icon icon icon-login"></i>
+                        </div>
+                    </a>
+
+                    {% endif %}
+
+                    <div class="item-menu-dropdown login-dropdown">
+
+                        {% if customer.logged == 1 %}
+                        <p>
+                            <a href="{{ links.central }}">
+                                Minha Conta
+                            </a>
+                        </p>
+
+                        <div class="linha"></div>
+
+                        {% else %}
+
+                        <p>
+                            <a href="{{ links.login }}">
+                                Entrar Agora
+                            </a>
+                        </p>
+
+                        {% endif %}
+
+                        <p>
+                            <a href="{{ links.orders }}">
+                                Meus Pedidos
+                            </a>
+                        </p>
+
+                        <div class="linha"></div>
+
+                        {% if customer.logged == 1 %}
+
+                        <div class="text-right">
+                            <strong>Ola,
+                                {% if customer.name|length > 10 %}
+                                {{ customer.name|slice(0, 10) }}...
+                                {% else %}
+                                {{ customer.name }}
+                                {% endif %}
+                            </strong>
+                            <a href="{{ links.logout }}">Sair</a>
+                        </div>
+
+                        {% else %}
+
+                        <p>
+                            <a href="{{ links.register }}">
+                                Criar Conta
+                            </a>
+                        </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <div class="item-menu flex cart">
+
+                    {% if settings.catalogo_habilitar_botao == '1' %}
+
+                    <a class="catalogo-carrinho" href="#">
+
+                        {% if settings.icone_carrinho_compras == '1' %}
+                        <!-- Carrinho de compras -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+                            class="bi bi-cart3" viewBox="0 0 16 16">
+                            <path
+                                d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+                        </svg>
+                        {% endif %}
+
+                        {% if settings.icone_carrinho_compras == '2' %}
+                        <!-- Bolsa de compras -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+                            class="bi bi-bag-check" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M10.854 8.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708 0z" />
+                            <path
+                                d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z" />
+                        </svg>
+                        {% endif %}
+
+                        {% if settings.icone_carrinho_compras == '3' %}
+                        <!-- Cesta de compras -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+                            class="bi bi-basket3" viewBox="0 0 16 16">
+                            <path
+                                d="M5.757 1.071a.5.5 0 0 1 .172.686L3.383 6h9.234L10.07 1.757a.5.5 0 1 1 .858-.514L13.783 6H15.5a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H.5a.5.5 0 0 1-.5-.5v-1A.5.5 0 0 1 .5 6h1.717L5.07 1.243a.5.5 0 0 1 .686-.172zM3.394 15l-1.48-6h-.97l1.525 6.426a.75.75 0 0 0 .729.574h9.606a.75.75 0 0 0 .73-.574L15.056 9h-.972l-1.479 6h-9.21z" />
+                        </svg>
+                        {% endif %}
+
+                    </a>
+
+                    <div class="cart-quantity" data-cart="amount">0</div>
+
+                    {% else %}
+
+                    <a href="{{ links.cart }}">
+
+                        {% if settings.icone_carrinho_compras == '1' %}
+                        <!-- Carrinho de compras -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                            class="bi bi-cart3" viewBox="0 0 16 16">
+                            <path
+                                d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+                        </svg>
+                        {% endif %}
+
+                        {% if settings.icone_carrinho_compras == '2' %}
+                        <!-- Bolsa de compras -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                            class="bi bi-bag-check" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M10.854 8.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708 0z" />
+                            <path
+                                d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z" />
+                        </svg>
+                        {% endif %}
+
+                        {% if settings.icone_carrinho_compras == '3' %}
+                        <!-- Cesta de compras -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                            class="bi bi-basket3" viewBox="0 0 16 16">
+                            <path
+                                d="M5.757 1.071a.5.5 0 0 1 .172.686L3.383 6h9.234L10.07 1.757a.5.5 0 1 1 .858-.514L13.783 6H15.5a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H.5a.5.5 0 0 1-.5-.5v-1A.5.5 0 0 1 .5 6h1.717L5.07 1.243a.5.5 0 0 1 .686-.172zM3.394 15l-1.48-6h-.97l1.525 6.426a.75.75 0 0 0 .729.574h9.606a.75.75 0 0 0 .73-.574L15.056 9h-.972l-1.479 6h-9.21z" />
+                        </svg>
+                        {% endif %}
+
+                    </a>
+
+                    <div class="cart-quantity" data-cart="amount">0</div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</header>
